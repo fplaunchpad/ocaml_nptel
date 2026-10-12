@@ -120,6 +120,14 @@ python3 -m http.server 8765
 # or http://localhost:8765/_site/ for the landing page
 ```
 
+The sun/moon button at the top of each page toggles light and dark mode.
+The book follows the system theme until you choose one; your choice is
+saved in the browser and shared across book pages. Dark mode includes interactive editors and quizzes;
+slides and printouts use the light palette.
+
+Run `node tools/playwright-theme-check.mjs` against the local preview to
+check theme preferences, editor rendering, mobile layout, and print mode.
+
 ## Distribute an offline book
 
 From a checkout with the usual build dependencies and Python 3.8+:

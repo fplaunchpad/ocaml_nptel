@@ -121,6 +121,7 @@ let head ~asset_root ~(fm : Frontmatter.t) ~vm_terminal =
   <meta name="commit-sha" content="%s">
   <meta name="quiz-api" content="%s">
   <title>%s</title>
+  <script src="%s/assets/theme.js?v=%s"></script>
   <link rel="stylesheet" href="%s/assets/reveal/dist/reveal.css">
   <link rel="stylesheet" href="%s/assets/reveal/dist/theme/white.css" id="reveal-theme">
   <link rel="stylesheet" href="%s/assets/css/chapter.css?v=%s">
@@ -159,6 +160,7 @@ let head ~asset_root ~(fm : Frontmatter.t) ~vm_terminal =
     (Parse.html_escape commit_sha)
     (Parse.html_escape quiz_api_url)
     (Parse.html_escape (if fm.title = "" then "(untitled lecture)" else fm.title))
+    asset_root (bundle_hash "assets/theme.js")
     asset_root asset_root asset_root chapter_css_v asset_root slides_css_v
     asset_root katex_css_v asset_root katex_js_v asset_root katex_auto_v
     asset_root bundle_dir main_v asset_root bundle_dir worker_v
@@ -666,7 +668,30 @@ let runtime_script ~asset_root =
       st.setAttribute('data-nptel-cell-style', '');
       st.textContent =
         '.cm-editor { padding-right: var(--x-ocaml-editor-pad, 0); ' +
-        'box-sizing: border-box; }';
+        `box-sizing: border-box; background: var(--code-bg); color: var(--fg); }
+        .cm-editor.cm-editor .cm-gutters, .cm-editor.cm-editor .cm-tooltip, .cm-editor.cm-editor .cm-panels { background: var(--panel-bg); color: var(--muted); border-color: var(--rule); }
+        .cm-content { caret-color: var(--fg); }
+        .cm-cursor { border-left-color: var(--fg); }
+        .cm-selectionBackground { background: var(--cell-selection, #d7d4f0) !important; }
+        .run_btn button { background: var(--button-bg); color: var(--muted); border-color: var(--muted); }
+        .run_btn button::after { border-left-color: var(--muted); }
+        .caml_stdout { background: var(--cell-output-bg, #e8f6ff); color: var(--cell-output-fg, #141a6a); }
+        .caml_stderr { background: var(--error-bg); color: var(--error); }
+        .caml_meta { background: var(--panel-bg); color: var(--muted); }
+        .caml_html { color: var(--fg); }
+        table, tr, td, th { border-color: var(--rule); }`;
+      // CodeMirror generates class names for syntax colours. Derive overrides
+      // from its own rules so this works with both bundled editor versions.
+      // Keep the original colours in light mode, mix with white in dark mode.
+      for (const sheet of [...sr.styleSheets, ...sr.adoptedStyleSheets]) {
+        for (const rule of sheet.cssRules) {
+          if (rule.style?.color && /^\.[^\s.#:[>,]+$/.test(rule.selectorText)) {
+            st.textContent += '.cm-editor .cm-content ' + rule.selectorText +
+              ' { color: color-mix(in srgb, ' + rule.style.color +
+              ' var(--cell-token-weight, 100%%), white); }';
+          }
+        }
+      }
       sr.appendChild(st);
     }
 

@@ -135,6 +135,7 @@ fi
 SMOKE_URL="http://localhost:$PORT/_site/test/smoke.html"
 
 node "$SCRIPT_DIR/playwright-check.mjs" "$SMOKE_URL"
+node "$SCRIPT_DIR/playwright-theme-check.mjs" "http://localhost:$PORT/_site/"
 node "$SCRIPT_DIR/playwright-mcq-check.mjs" "http://localhost:$PORT/_site"
 node --test "$SCRIPT_DIR/test-quiz-verdict.mjs"
 node "$SCRIPT_DIR/playwright-quiz-check.mjs" "http://localhost:$PORT/_site"

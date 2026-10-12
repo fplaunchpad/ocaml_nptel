@@ -185,6 +185,7 @@ emit_index() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Functional Programming with OCaml — NPTEL</title>
+  <script src="${ASSET_ROOT}/assets/theme.js"></script>
   <link rel="stylesheet" href="${ASSET_ROOT}/assets/css/chapter.css">
   <style>
     .landing { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
@@ -353,6 +354,7 @@ emit_privacy() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="quiz-api" content="https://nptel-quiz.kc-7c7.workers.dev">
   <title>Privacy — Functional Programming with OCaml</title>
+  <script src="__ASSET_ROOT__/assets/theme.js"></script>
   <link rel="stylesheet" href="__ASSET_ROOT__/assets/css/chapter.css">
   <style>
     .privacy { max-width: 760px; margin: 2rem auto; padding: 0 1rem 4rem; }
@@ -360,13 +362,13 @@ emit_privacy() {
     .privacy h2 { margin-top: 2rem; font-size: 1.2rem; }
     .privacy .toggle-row { display: flex; align-items: center; gap: 0.7rem; margin: 0.6rem 0 1.2rem; }
     .privacy button {
-      padding: 0.4rem 1rem; border: 1px solid var(--accent); background: #fff;
+      padding: 0.4rem 1rem; border: 1px solid var(--accent); background: var(--bg);
       color: var(--accent); border-radius: 4px; cursor: pointer;
       font: inherit;
     }
     .privacy button:hover { background: var(--code-bg); }
     .privacy button.danger { border-color: #b35858; color: #b35858; }
-    .privacy button.danger:hover { background: #faecec; }
+    .privacy button.danger:hover { background: var(--error-bg); }
     .privacy .state { color: var(--muted); font-size: 0.95em; }
     .privacy code { font-family: ui-monospace, monospace; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.92em; }
   </style>
@@ -608,6 +610,7 @@ emit_dashboard() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="quiz-api" content="https://nptel-quiz.kc-7c7.workers.dev">
   <title>Quiz analytics &middot; Functional Programming with OCaml</title>
+  <script src="__ASSET_ROOT__/assets/theme.js"></script>
   <link rel="stylesheet" href="__ASSET_ROOT__/assets/css/chapter.css">
   <!-- Vega-Lite powers the response-timeline chart. Loaded from a
        CDN: this is an internal, no-PII analytics page, so an
@@ -644,7 +647,7 @@ emit_dashboard() {
       border: 1px solid var(--rule);
       border-radius: 4px;
       padding: 0.7rem 0.9rem;
-      background: #fafafa;
+      background: var(--panel-bg);
     }
     .dash .card .label {
       font-size: 0.78rem;
@@ -686,7 +689,7 @@ emit_dashboard() {
       font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
       font-size: 0.88em;
     }
-    .dash tr.difficult td { background: #faecec; }
+    .dash tr.difficult td { background: var(--error-bg); }
     .dash tr.difficult td:first-child { border-left: 3px solid #b35858; }
 
     /* CSS-only horizontal accuracy bar, paired with its percentage.
