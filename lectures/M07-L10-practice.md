@@ -754,21 +754,13 @@ A list holds a mutable reference to its head node. `create ()` makes
 an empty list. `insert_first l c` makes a new node for `c`, links it
 in front of the current head (updating the old head's `prev`), and
 makes it the new head. `to_list l` walks the chain via `get_next`
-and returns the contents head-to-tail. (The starter cell already
-provides a working `MakeNode` for you to build on.)
+and returns the contents head-to-tail. The starter cell supplies
+`IntNode` so you can test `MakeList` independently of Problem 9.
 
 :::quiz code id=M07-L10-q10
 Implement the functor `MakeList`.
 
 ```ocaml
-module type Showable = sig
-  type t
-  val string_of_t : t -> string
-end
-module IntShowable : Showable with type t = int = struct
-  type t = int
-  let string_of_t = string_of_int
-end
 module type NODE = sig
   type t
   type content
@@ -779,9 +771,8 @@ module type NODE = sig
   val set_next    : t -> t option -> unit
   val set_prev    : t -> t option -> unit
 end
-(* A working node functor (the Problem 9 answer) is provided. *)
-module MakeNode (C : Showable) : NODE with type content = C.t = struct
-  type content = C.t
+module IntNode : NODE with type content = int = struct
+  type content = int
   type t = { value : content; mutable next : t option; mutable prev : t option }
   let create v = { value = v; next = None; prev = None }
   let get_content n = n.value
@@ -790,7 +781,6 @@ module MakeNode (C : Showable) : NODE with type content = C.t = struct
   let set_next n m = n.next <- m
   let set_prev n m = n.prev <- m
 end
-module IntNode = MakeNode (IntShowable)
 
 module type DLL = sig
   type t
@@ -855,10 +845,10 @@ end
 
 The list is a record with a single `mutable head` field. The
 functor only ever touches nodes through `N`'s operations, so it
-works for *any* node module: it is a functor over a functor's
-output. `insert_first` allocates a node, and if the list was
-non-empty wires the two-way link between the new node and the old
-head before repointing `head`. `to_list` walks `get_next` from the
+works for any module matching `NODE`, including the output of
+`MakeNode` from Problem 9. `insert_first` allocates a node. If the
+list was non-empty, it wires the two-way link between the new node
+and the old head before repointing `head`. `to_list` walks `get_next` from the
 head. Note `is_empty` compares `l.head = None`: that is safe even
 though nodes are cyclic (a node's `prev`/`next` can point back at
 it), because `Some _ = None` is decided by the constructors without

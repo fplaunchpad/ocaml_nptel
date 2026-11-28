@@ -409,13 +409,11 @@ Reading the clauses:
   binds the two integers and rebuilds a `VInt`. Anything else
   (a `None`, a `VBool`) collapses to `None`.
 - `If` evaluates the condition, requires it to be `VBool`, and
-  picks the branch. The runtime annotation `ty option` is
-  ignored: it would matter to a *type checker*, not to the
-  interpreter.
+  picks the branch.
 - `Var` delegates to `lookup`.
 - `Let_in` evaluates the bound expression, extends the
-  environment, and evaluates the body. The type annotation is
-  again ignored at runtime.
+  environment, and evaluates the body. The interpreter ignores the
+  optional type annotation. A type checker would use it.
 
 `eval [] example` returns `Some (VInt 15)`.
 

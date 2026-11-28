@@ -46,6 +46,31 @@
     ]
   },
   {
+    "file": "M07-L05-memoization.md",
+    "id": "M07-L05-q3",
+    "setup": [],
+    "mutants": [
+      {
+        "name": "computes binomial without calling self",
+        "code": "let binom_open _ (n, k) =\n  let row = Array.make (k + 1) 0 in\n  row.(0) <- 1;\n  for i = 1 to n do\n    for j = min i k downto 1 do row.(j) <- row.(j) + row.(j - 1) done\n  done;\n  row.(k)\nlet binom_memo = memo_rec binom_open"
+      }
+    ]
+  },
+  {
+    "file": "M07-L10-practice.md",
+    "id": "M07-L10-q10",
+    "setup": [],
+    "mutants": [
+      {
+        "name": "drops the previous head",
+        "replace": [
+          "N.set_next n (Some h)",
+          "N.set_next n None"
+        ]
+      }
+    ]
+  },
+  {
     "file": "M07-L10-practice.md",
     "id": "M07-L10-q8",
     "setup": [],

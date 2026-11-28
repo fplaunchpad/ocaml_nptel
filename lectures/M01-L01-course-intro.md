@@ -777,6 +777,12 @@ easier to read instead.
 
 ## Reading
 
+- **Office of the National Cyber Director**, *Back to the Building Blocks:
+  A Path Toward Secure and Measurable Software* (2024).
+  <https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/02/Final-ONCD-Technical-Report.pdf>
+- **Robert Harper**, *Practical Foundations for Programming Languages*.
+  <https://www.cs.cmu.edu/~rwh/pfpl/>
+
 - The OCaml language home page: <https://ocaml.org/>. Install
   instructions, the [language manual](https://ocaml.org/manual/),
   and a tour of the ecosystem live here.
