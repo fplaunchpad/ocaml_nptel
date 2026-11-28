@@ -11,6 +11,8 @@ Course launches on SWAYAM/NPTEL in **July 2026**.
 
 Live preview: <https://fplaunchpad.github.io/ocaml_nptel/>.
 
+Browse the [topic index](INDEX.md) to find related lectures.
+
 ## What's in here
 
 <!-- course-inventory:start -->
