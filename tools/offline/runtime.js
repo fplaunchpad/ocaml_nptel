@@ -36,6 +36,7 @@
     return entry.promise.finally(() => { script.remove(); pending.delete(name); });
   }
   window.NptelOffline = {
+    read,
     addWorker(name, encoded) {
       workers.set(name, new Blob([bytes(encoded)], {type: 'text/javascript'}));
     },
