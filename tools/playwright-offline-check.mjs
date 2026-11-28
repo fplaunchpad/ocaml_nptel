@@ -58,23 +58,39 @@ try {
 
   await page.goto(`${base}/M01-L01-course-intro.html`);
   await page.locator('.vm-start').click();
-  await page.waitForFunction(() => document.querySelector('.vm-terminal')?.vmEmulator,
-                            null, { timeout: 60_000 });
-  await page.evaluate(() => {
-    window.offlineSerial = '';
-    document.querySelector('.vm-terminal').vmEmulator.add_listener(
-      'serial0-output-byte', b => { window.offlineSerial += String.fromCharCode(b); });
-    // A fast local restore can print its prompt before automation attaches.
-    document.querySelector('.vm-terminal').vmEmulator.serial0_send('\n');
-  });
-  await page.waitForFunction(() => window.offlineSerial.includes('hello# '), null,
-                            { timeout: 120_000 });
-  console.log('Linux VM shell ready');
-  await page.locator('.vm-term').click();
-  await page.keyboard.type('dune build && ./_build/default/hello.exe', { delay: 10 });
-  await page.keyboard.press('Enter');
-  await page.waitForFunction(() => window.offlineSerial.includes('Hello from dune'),
-                            null, { timeout: 180_000 });
+  if (await page.evaluate(() => !!window.NptelUnkernelBase)) {
+    await page.waitForFunction(() => {
+      const buffer = document.querySelector('.vm-terminal').vmTerminal?.buffer.active;
+      return /hello#\s*$/.test(buffer?.getLine(buffer.baseY + buffer.cursorY)?.translateToString(true) || '');
+    }, null, { timeout: 120_000 });
+    console.log('Linux VM shell ready');
+    await page.locator('.vm-term textarea').focus();
+    await page.keyboard.insertText('dune build && ./_build/default/hello.exe');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => {
+      const buffer = document.querySelector('.vm-terminal').vmTerminal.buffer.active;
+      return Array.from({ length: buffer.length }, (_, i) => buffer.getLine(i).translateToString(true))
+        .some(line => line.includes('Hello from dune'));
+    }, null, { timeout: 180_000 });
+  } else {
+    await page.waitForFunction(() => document.querySelector('.vm-terminal')?.vmEmulator,
+                              null, { timeout: 60_000 });
+    await page.evaluate(() => {
+      window.offlineSerial = '';
+      document.querySelector('.vm-terminal').vmEmulator.add_listener(
+        'serial0-output-byte', b => { window.offlineSerial += String.fromCharCode(b); });
+      // A fast local restore can print its prompt before automation attaches.
+      document.querySelector('.vm-terminal').vmEmulator.serial0_send('\n');
+    });
+    await page.waitForFunction(() => window.offlineSerial.includes('hello# '), null,
+                              { timeout: 120_000 });
+    console.log('Linux VM shell ready');
+    await page.locator('.vm-term').click();
+    await page.keyboard.type('dune build && ./_build/default/hello.exe', { delay: 10 });
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.offlineSerial.includes('Hello from dune'),
+                              null, { timeout: 180_000 });
+  }
   console.log('Linux VM booted, built, and ran hello with remote requests blocked');
   assert.deepEqual(errors, [], 'page errors or missing local resources');
 } finally {
