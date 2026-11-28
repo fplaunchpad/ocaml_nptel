@@ -686,8 +686,18 @@ You can run this yourself. The terminal on the slide below is a
 real Linux machine booted inside this page, sitting in the
 `streak` project (the toolchain and the partial three-row suite
 are preinstalled). The project's suite was already run when the
-image was built, so `bisect-ppx-report summary` shows `5/6`
-straight away, before you touch `dune`.
+image was built, so you can inspect its coverage before rebuilding.
+
+1. Click **Start the VM**. Once the shell prompt appears, run
+   `bisect-ppx-report summary` to see `5/6`.
+2. Run `nano test/test_streak.ml`. Add the row for `[7; 7; 7]`
+   by inserting `assert (Streak.longest_streak [7; 7; 7] = 3);`
+   before `print_endline`. Save with **Ctrl+O**, then **Enter**,
+   and exit with **Ctrl+X**.
+3. Run `dune runtest --instrument-with bisect_ppx` and check that
+   `bisect-ppx-report summary` now shows `6/6`.
+4. Run `bisect-ppx-report html && sync` and click **coverage report**
+   under the terminal to open the result.
 
 :::slide
 

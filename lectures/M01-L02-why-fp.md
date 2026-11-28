@@ -911,6 +911,10 @@ basic shape of OCaml programs.
 
 ## Reading
 
+- **Stanford Encyclopedia of Philosophy**, *The Church-Turing Thesis*.
+  See the opening section for background on effective computation.
+  <https://plato.stanford.edu/entries/church-turing/>
+
 - **Cornell CS3110, Chapter 1**: free online textbook, very
   accessible:
   <https://cs3110.github.io/textbook/chapters/intro/intro.html>

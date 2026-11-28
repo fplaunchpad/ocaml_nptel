@@ -470,9 +470,7 @@ body.mode-slides .home-link { opacity: 0.6; }
   padding: 0.8rem 1rem;
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
   border-radius: 4px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: 0.88rem;
   line-height: 1.45;
@@ -487,6 +485,7 @@ body.mode-slides .home-link { opacity: 0.6; }
 }
 .privacy-banner .privacy-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.5rem;
 }

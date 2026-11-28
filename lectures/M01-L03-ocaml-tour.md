@@ -260,6 +260,10 @@ recent versions they are also available as `Float.of_int` and
 OCaml's boolean type is `bool` with the values `true` and `false`.
 Comparison operators return `bool`.
 
+The Run button can also evaluate earlier cells in the lecture. The
+cells share an OCaml session so later examples can use earlier
+definitions.
+
 ```ocaml
 1 < 2
 ```

@@ -624,6 +624,8 @@ real (if small) functions in OCaml comfortably.
 
 ## Reading
 
+- [Thunks and lazy values in Module 7](M07-L04-streams-and-laziness.html#lazy-values) covers
+  delayed computations and when to cache their results.
 - **Real World OCaml**, *A Guided Tour*: still the best
   short-form companion to this material:
   <https://dev.realworldocaml.org/guided-tour.html>

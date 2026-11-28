@@ -806,9 +806,11 @@ Use `memo_rec` to build a fast binomial-coefficient function.
 :::
 
 :::quiz code id=M07-L05-q3
-Fill in the open-recursion binomial and the memoized version.
-Keep the argument as a tuple `(n, k)` so the hashtable can key on
-the pair.
+Implement one step of the binomial recurrence in `binom_open`.
+Call `self` for each recursive subproblem so those calls go through
+the memo table. Keep `(n, k)` as the cache key. The tests count how
+many times the body runs for `C(5, 2)` and check that a second query
+for the same pair reuses the cached answer.
 
 ```ocaml
 let memo f =
@@ -838,7 +840,14 @@ let () =
   check (binom_memo (5, 5) = 1) "C(5, 5)";
   check (binom_memo (5, 2) = 10) "C(5, 2)";
   check (binom_memo (10, 5) = 252) "C(10, 5)";
-  check (binom_memo (30, 15) = 155117520) "C(30, 15) instantly";
+  check (binom_memo (30, 15) = 155117520) "C(30, 15)";
+  let calls = ref 0 in
+  let counted = memo_rec (fun self pair ->
+    incr calls;
+    binom_open self pair)
+  in
+  check (counted (5, 2) = 10 && !calls = 11) "visit each subproblem once";
+  check (counted (5, 2) = 10 && !calls = 11) "reuse cached answer";
   print_endline "all tests passed"
 ```
 :::

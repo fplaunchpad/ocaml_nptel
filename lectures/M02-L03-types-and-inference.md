@@ -129,8 +129,9 @@ OCaml sits at the **mostly static** end.
 
 **Mostly dynamic** (JavaScript, Python, Ruby). Almost everything is
 checked at runtime. You can write `x + "1"` in Python and find out
-*at execution time* whether it makes sense (it does not, in
-Python 3). Programs work in test until an untested code path runs;
+*at execution time* whether it makes sense. With a string, Python 3
+concatenates the two strings. With an integer, it raises `TypeError`.
+Programs work in test until an untested code path runs;
 a typo in a method name is a runtime error, not a compile error.
 
 **Some static, mostly dynamic** (C). Types are declared, but the
@@ -653,7 +654,8 @@ What type does OCaml infer for:
 let f x y = x +. y *. 2.0
 ```
 
-Predict, then run.
+Write the full signature, including both argument types and the
+result type, before running the cell.
 
 :::
 

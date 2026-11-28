@@ -854,16 +854,18 @@ let runtime_script ~asset_root =
       if (analyticsConsent() !== 'pending') return;
       const banner = document.createElement('div');
       banner.className = 'privacy-banner';
+      banner.setAttribute('role', 'region');
+      banner.setAttribute('aria-labelledby', 'course-quiz-consent-title');
       banner.innerHTML =
-        '<p><strong>Help improve this course?</strong></p>' +
+        '<p id="course-quiz-consent-title"><strong>Course quiz data</strong></p>' +
         '<p>With your consent, the site records <strong>anonymous</strong> ' +
         'responses to the inline quizzes so we can see which questions ' +
         'are hardest and revise the surrounding material. No name, ' +
         'no email, no IP address. ' +
         '<a href="privacy.html">What we collect</a>.</p>' +
         '<div class="privacy-actions">' +
-        '<button type="button" class="privacy-allow">Allow</button> ' +
-        '<button type="button" class="privacy-decline">Not now</button>' +
+        '<button type="button" class="privacy-allow">Share quiz responses</button> ' +
+        '<button type="button" class="privacy-decline">Decline</button>' +
         '</div>';
       document.body.appendChild(banner);
       banner.querySelector('.privacy-allow')?.addEventListener('click', () => {
